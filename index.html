@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI in Education</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r148/three.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white">
+
+  <!-- 3D Background Canvas -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Header -->
+  <header class="text-center py-12">
+    <h1 class="text-4xl font-bold text-cyan-400 animate-bounce">AI is Transforming Education</h1>
+    <p class="mt-4 text-lg text-gray-300">Discover how artificial intelligence is reshaping the future of learning.</p>
+  </header>
+
+  <!-- Main Content -->
+  <main class="px-6 space-y-16 max-w-4xl mx-auto">
+    <section>
+      <h2 class="text-2xl font-semibold text-cyan-300">📚 Personalized Learning</h2>
+      <p class="mt-2 text-gray-400">AI tailors educational content to each student's pace and style, making learning more effective and engaging.</p>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-semibold text-cyan-300">🤖 Intelligent Tutoring</h2>
+      <p class="mt-2 text-gray-400">Virtual tutors powered by AI offer real-time feedback, helping students overcome challenges instantly.</p>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-semibold text-cyan-300">📝 Automated Grading</h2>
+      <p class="mt-2 text-gray-400">AI systems evaluate assignments and quizzes, saving educators time and providing faster feedback.</p>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-semibold text-cyan-300">🌐 Virtual Classrooms</h2>
+      <p class="mt-2 text-gray-400">AI enhances remote learning with smart scheduling, engagement tracking, and adaptive content delivery.</p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-10 text-gray-500">
+    &copy; 2025 AI Education Initiative
+  </footer>
+
+  <!-- Three.js Script -->
+  <script>
+    const canvas = document.getElementById("bgCanvas");
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    camera.position.z = 5;
+
+    // Create a glowing torus knot
+    const geometry = new THREE.TorusKnotGeometry(1, 0.3, 100, 16);
+    const material = new THREE.MeshStandardMaterial({ color: 0x00ffff, emissive: 0x0088ff, metalness: 0.7, roughness: 0.2 });
+    const torusKnot = new THREE.Mesh(geometry, material);
+    scene.add(torusKnot);
+
+    // Lighting
+    const pointLight = new THREE.PointLight(0xffffff, 1);
+    pointLight.position.set(5, 5, 5);
+    scene.add(pointLight);
+
+    const ambientLight = new THREE.AmbientLight(0x404040);
+    scene.add(ambientLight);
+
+    // Animation loop
+    function animate() {
+      requestAnimationFrame(animate);
+      torusKnot.rotation.x += 0.01;
+      torusKnot.rotation.y += 0.01;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Handle window resize
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
